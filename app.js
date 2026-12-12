@@ -1,0 +1,682 @@
+const courses = [
+  {
+    id: "points",
+    title: "נקודות SP",
+    subtitle: "מיקום ותפקוד של נקודות נבחרות במרידיאן הטחול.",
+    icon: "✧",
+    duration: "כ־3 דקות",
+    count: "6 שאלות",
+    questions: [
+      {
+        kicker: "מיקום נקודה",
+        title: "איפה נמצאת SP-6?",
+        context: "נסו לזכור את המרחק מהמלאולוס המדיאלי ואת הגבול של הטיביה.",
+        options: [
+          "3 צון פרוקסימלית למלאולוס המדיאלי, על הגבול האחורי של הטיביה.",
+          "2 צון פרוקסימלית לגבול העליון־מדיאלי של הפיקה.",
+          "בגבול התחתון של הקונדיל המדיאלי, בגובה הטוברוסיטי של הטיביה.",
+        ],
+        answer: 0,
+        explanation:
+          "לפי חומר הלימוד שסופק, SP-6 ממוקמת 3 צון מעל המלאולוס המדיאלי ולאורך הגבול האחורי של הטיביה.",
+      },
+      {
+        kicker: "תפקוד נקודה",
+        title: "איזה תיאור משויך ל-SP-6?",
+        context: "התמקדות: שלושת היינים, המרידיאנים של הרגל ולחות.",
+        options: [
+          "מקררת, מטהרת, מניעה ומחזקת את הדם.",
+          "מפגש שלושת היינים; מאזנת את מרידיאני הרגל ומסלקת לחות.",
+          "מפזרת לחות וסטגנציה של לחות בעיקר במחמם התחתון.",
+        ],
+        answer: 1,
+        explanation:
+          "SP-6 מתוארת בחומר כמפגש שלושת היינים וכנקודה שמאזנת את מרידיאני הרגל ומסלקת לחות.",
+      },
+      {
+        kicker: "מיקום נקודה",
+        title: "איזה מיקום מתאים ל-SP-9?",
+        context: "שימו לב לקונדיל המדיאלי ולטוברוסיטי של הטיביה.",
+        options: [
+          "3 צון פרוקסימלית למלאולוס המדיאלי, לאורך הגבול האחורי של הטיביה.",
+          "2 צון פרוקסימלית לגבול העליון־מדיאלי של הפיקה, על גבעת הווסטוס מדיאליס.",
+          "בגבול התחתון של הקונדיל המדיאלי של הטיביה, בגובה הטוברוסיטי שלה.",
+        ],
+        answer: 2,
+        explanation:
+          "SP-9 ממוקמת בגבול התחתון של הקונדיל המדיאלי של הטיביה, בגובה הטוברוסיטי של הטיביה.",
+      },
+      {
+        kicker: "תפקוד נקודה",
+        title: "מהו התפקוד שמקושר ל-SP-9 בחומר?",
+        context: "בחרו את התיאור שמדגיש לחות ואת המחמם התחתון.",
+        options: [
+          "מפזרת לחות וסטגנציה של לחות, בעיקר במחמם התחתון.",
+          "מפגש שלושת היינים ומאזנת את מרידיאני הרגל.",
+          "מקררת ומחזקת את הדם.",
+        ],
+        answer: 0,
+        explanation:
+          "בחומר הלימוד, SP-9 משויכת לפיזור לחות וסטגנציה של לחות, בעיקר במחמם התחתון.",
+      },
+      {
+        kicker: "מיקום נקודה",
+        title: "איפה נמצאת SP-10?",
+        context: "חפשו את היחס לפיקה ואת שריר הווסטוס מדיאליס.",
+        options: [
+          "בגבול התחתון של הקונדיל המדיאלי של הטיביה.",
+          "2 צון פרוקסימלית לגבול העליון־מדיאלי של הפיקה, על גבעת הווסטוס מדיאליס.",
+          "3 צון מעל המלאולוס המדיאלי, לאורך הגבול האחורי של הטיביה.",
+        ],
+        answer: 1,
+        explanation:
+          "SP-10 מתוארת כ-2 צון מעל הגבול העליון־מדיאלי של הפיקה, על גבעת הווסטוס מדיאליס.",
+      },
+      {
+        kicker: "תפקוד נקודה",
+        title: "איזה תפקוד משויך ל-SP-10?",
+        context: "התיאור כולל ארבע פעולות הקשורות לדם.",
+        options: [
+          "מפזרת לחות בעיקר במחמם התחתון.",
+          "מאזנת את מרידיאני הרגל ומסלקת לחות.",
+          "מקררת, מטהרת, מניעה ומחזקת את הדם.",
+        ],
+        answer: 2,
+        explanation:
+          "לפי הדוגמה שסופקה, SP-10 מתוארת כמקררת, מטהרת, מניעה ומחזקת את הדם.",
+      },
+    ],
+  },
+  {
+    id: "st-points",
+    title: "נקודות ST",
+    subtitle: "מיקום ותפקוד של נקודות נבחרות במרידיאן הקיבה.",
+    icon: "✦",
+    duration: "כ־4 דקות",
+    count: "8 שאלות",
+    questions: [
+      {
+        kicker: "מיקום נקודה",
+        title: "איפה נמצאת ST-25?",
+        context: "נסו לזכור את המרחק מהטבור ואת הכיוון.",
+        options: [
+          "2 צון לטרלית לטבור.",
+          "3 צון דיסטלית ל-ST-35, צון אחד לטרלית לרכס הקדמי של הטיביה.",
+          "חצי צון פרוקסימלית לקצה העור שבין הבהונות השנייה והשלישית.",
+        ],
+        answer: 0,
+        explanation: "לפי חומר הלימוד שסיפקת, ST-25 ממוקמת 2 צון לטרלית לטבור.",
+      },
+      {
+        kicker: "תפקוד נקודה",
+        title: "איזה תפקוד משויך ל-ST-25?",
+        context: "הנקודה מתוארת בהקשר של מערכת העיכול.",
+        options: [
+          "מסלקת ליחה וחום מהקיבה.",
+          "מסדירה את פעולת המעיים ועיקרית לבעיות עיכול.",
+          "מסלקת חום, לחות ומלאות מהקיבה ומהמעיים.",
+        ],
+        answer: 1,
+        explanation: "בחומר הלימוד, ST-25 מסדירה את פעולת המעיים ומשויכת לבעיות עיכול.",
+      },
+      {
+        kicker: "מיקום נקודה",
+        title: "איזה מיקום מתאים ל-ST-36?",
+        context: "התייחסו ל-ST-35 ולרכס הקדמי של הטיביה.",
+        options: [
+          "2 צון לטרלית לטבור.",
+          "אצבע אחת לטרלית ל-ST-38, שנמצאת 8 צון דיסטלית ל-ST-35.",
+          "3 צון דיסטלית ל-ST-35 ומתחת לפיקה; צון אחד לטרלית לרכס הקדמי של הטיביה.",
+        ],
+        answer: 2,
+        explanation:
+          "לפי התיאור שסיפקת, ST-36 נמצאת 3 צון דיסטלית ל-ST-35 וצון אחד לטרלית לרכס הקדמי של הטיביה.",
+      },
+      {
+        kicker: "תפקוד נקודה",
+        title: "איזה תפקוד משויך ל-ST-36?",
+        context: "בחומר היא מכונה גם Zu San Li.",
+        options: [
+          "מחזקת במצבי חולשה וחסר.",
+          "מסלקת ליחה וחום מהקיבה.",
+          "מסדירה את פעולת המעיים.",
+        ],
+        answer: 0,
+        explanation: "Zu San Li היא ST-36; לפי חומר הלימוד שסיפקת היא מחזקת במצבי חולשה וחסר.",
+      },
+      {
+        kicker: "מיקום נקודה",
+        title: "איך מתואר מיקום ST-40 בחומר?",
+        context: "שימו לב ליחס ל-ST-38 ולמרחק מ-ST-35.",
+        options: [
+          "3 צון דיסטלית ל-ST-35, צון אחד לטרלית לרכס הקדמי של הטיביה.",
+          "2 צון לטרלית לטבור.",
+          "אצבע אחת לטרלית ל-ST-38, שנמצאת 8 צון דיסטלית ל-ST-35, ולטרלית לרכס הקדמי של הטיביה.",
+        ],
+        answer: 2,
+        explanation:
+          "כך ST-40 מתוארת בדוגמה שסיפקת: אצבע לטרלית ל-ST-38, 8 צון דיסטלית ל-ST-35, ולטרלית לרכס הטיביה.",
+      },
+      {
+        kicker: "תפקוד נקודה",
+        title: "מהו התפקוד שמקושר ל-ST-40?",
+        context: "בחרו את התשובה שמתייחסת לליחה ולקיבה.",
+        options: [
+          "מסלקת ליחה וחום מהקיבה.",
+          "מסלקת חום, לחות ומלאות מהקיבה ומהמעיים.",
+          "מחזקת במצבי חולשה וחסר.",
+        ],
+        answer: 0,
+        explanation: "לפי חומר הלימוד, ST-40 מסלקת ליחה וחום מהקיבה.",
+      },
+      {
+        kicker: "מיקום נקודה",
+        title: "איפה נמצאת ST-44?",
+        context: "חפשו את המרווח בין הבהונות.",
+        options: [
+          "2 צון לטרלית לטבור.",
+          "חצי צון פרוקסימלית לקצה העור שבין הבהונות השנייה והשלישית.",
+          "אצבע אחת לטרלית ל-ST-38.",
+        ],
+        answer: 1,
+        explanation:
+          "לפי התיאור שסיפקת, ST-44 ממוקמת חצי צון פרוקסימלית לקצה העור שבין הבהונות השנייה והשלישית.",
+      },
+      {
+        kicker: "תפקוד נקודה",
+        title: "מהו התפקוד שמקושר ל-ST-44?",
+        context: "התיאור כולל השפעה על הקיבה והמעיים.",
+        options: [
+          "מסדירה את פעולת המעיים ועיקרית לבעיות עיכול.",
+          "מסלקת ליחה וחום מהקיבה.",
+          "מסלקת חום, לחות ומלאות מהקיבה ומהמעיים.",
+        ],
+        answer: 2,
+        explanation:
+          "בחומר הלימוד, ST-44 מסלקת חום, לחות ומלאות מהקיבה ומהמעיים.",
+      },
+    ],
+  },
+  {
+    id: "patterns",
+    title: "סימפטום ואזור",
+    subtitle: "תרגול קשרים מסורתיים בין סימפטומים לאזורים.",
+    icon: "◉",
+    duration: "כ־2 דקות",
+    count: "3 שאלות",
+    questions: [
+      {
+        kicker: "קשר מסורתי",
+        title: "לאילו אזורים משויכים כאבי ראש ברקות?",
+        context: "בחרו את הצמד מתוך טבלת הלימוד.",
+        options: [
+          "קיבה ומעי גס.",
+          "כיס מרה וכבד.",
+          "ריאות וכליות.",
+        ],
+        answer: 1,
+        explanation:
+          "בדוגמת הטבלה שסופקה, כאבי ראש ברקות משויכים לכיס המרה ולכבד במסגרת המודל המסורתי.",
+      },
+      {
+        kicker: "קשר מסורתי",
+        title: "לאיזה אזור משויכת נטייה לקוצר רוח?",
+        context: "זהו קשר אחד מתוך טבלת הסימפטומים.",
+        options: ["כבד.", "קיבה.", "מעי גס."],
+        answer: 0,
+        explanation:
+          "לפי טבלת הדוגמה, נטייה לקוצר רוח משויכת לכבד. זהו קשר לימודי מסורתי, לא כלי לאבחון.",
+      },
+      {
+        kicker: "קשר מסורתי",
+        title: "לאילו אזורים משויכים כאבי ראש קדמיים?",
+        context: "חפשו את הצמד השלישי בדוגמה.",
+        options: [
+          "כיס מרה וכבד.",
+          "טחול ולב.",
+          "קיבה ומעי גס.",
+        ],
+        answer: 2,
+        explanation:
+          "בדוגמת הטבלה שסופקה, כאבי ראש קדמיים משויכים לקיבה ולמעי הגס במסגרת המסורת הנלמדת.",
+      },
+    ],
+  },
+];
+
+const storageKey = "meridian-path-progress-v1";
+
+function getLocalDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+const defaultState = {
+  xp: 0,
+  completed: [],
+  streak: 0,
+  lastVisit: null,
+};
+
+function loadState() {
+  const saved = localStorage.getItem(storageKey);
+  if (!saved) return { ...defaultState };
+
+  const parsed = JSON.parse(saved);
+  return {
+    xp: Number.isFinite(parsed.xp) ? parsed.xp : 0,
+    completed: Array.isArray(parsed.completed)
+      ? [...new Set(parsed.completed.filter((id) => courses.some((course) => course.id === id)))]
+      : [],
+    streak: Number.isFinite(parsed.streak) ? parsed.streak : 1,
+    lastVisit: typeof parsed.lastVisit === "string" ? parsed.lastVisit : null,
+  };
+}
+
+let state = loadState();
+let activeCourse = null;
+let questionIndex = 0;
+let correctAnswers = 0;
+let currentHearts = 5;
+let hasAnswered = false;
+let currentView = "path";
+
+const content = document.querySelector("#app-content");
+const modal = document.querySelector("#lesson-modal");
+const stage = document.querySelector("#lesson-stage");
+
+function saveState() {
+  localStorage.setItem(storageKey, JSON.stringify(state));
+}
+
+function getCompletedCount(courseId) {
+  return state.completed.includes(courseId) ? 1 : 0;
+}
+
+function updateStats() {
+  document.querySelector("#xp-count").textContent = state.xp;
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const isStreakActive =
+    state.lastVisit === getLocalDateKey() || state.lastVisit === getLocalDateKey(yesterday);
+  document.querySelector("#streak-count").textContent = isStreakActive ? state.streak : 0;
+  document.querySelector("#heart-count").textContent = currentHearts;
+  document.querySelector("#lesson-hearts-count").textContent = currentHearts;
+  document.querySelector("#level-label").textContent = `דרגה ${Math.floor(state.xp / 100) + 1}`;
+  const completed = state.completed.length;
+  document.querySelector("#welcome-date").textContent =
+    completed > 0 ? `כיף שחזרת — כבר השלמת ${completed} ${completed === 1 ? "שיעור" : "שיעורים"}` : "המסע שלך מתחיל כאן";
+}
+
+function renderCourseCard(course) {
+  const done = getCompletedCount(course.id);
+  const progress = done ? 100 : 0;
+  return `
+    <article class="course-card">
+      <div class="course-head">
+        <div class="course-icon" aria-hidden="true">${course.icon}</div>
+        <div class="course-title-wrap">
+          <h3>${course.title}</h3>
+          <p>${course.subtitle}</p>
+        </div>
+      </div>
+      <div class="course-meta">
+        <span><span aria-hidden="true">◷</span>${course.duration}</span>
+        <span><span aria-hidden="true">☷</span>${course.count}</span>
+      </div>
+      <div class="course-progress-row">
+        <div class="progress-track" aria-label="התקדמות ${progress}%"><span style="width:${progress}%"></span></div>
+        <small>${done ? "הושלם" : "חדש"}</small>
+      </div>
+      <div class="course-action">
+        <span>${done ? "כל הכבוד, אפשר לתרגל שוב" : "יחידת לימוד קצרה"}</span>
+        <button type="button" data-start-lesson="${course.id}">${done ? "לתרגול חוזר" : "מתחילים"}</button>
+      </div>
+    </article>
+  `;
+}
+
+function renderPath() {
+  const done = state.completed.length;
+  const goal = (Math.min(done, courses.length) / courses.length) * 100;
+  content.innerHTML = `
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true">✦</span> המסע הראשון שלך</p>
+        <h1>שלום, לומד.ת 🌿</h1>
+        <p class="welcome-copy">
+          נכיר מושגים ברפואה הסינית המסורתית, נתרגל נקודות נבחרות ונלמד קשרים מתוך דוגמאות הלימוד שלך.
+        </p>
+      </div>
+      <div class="daily-goal">
+        <span>התקדמות במסע</span>
+        <strong>${Math.min(done, courses.length)} מתוך ${courses.length} יחידות</strong>
+        <div class="goal-track" aria-label="התקדמות במסע"><span style="width:${goal}%"></span></div>
+      </div>
+    </section>
+
+    <section class="hero-card" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">היחידה הראשונה · היכרות</p>
+        <h2 id="hero-title">לומדים דרך חיבורים קטנים</h2>
+        <p>מיקום, תפקוד וזיכרון — בכל סבב קצר מתקדמים בעוד צעד במסע.</p>
+        <button class="primary-button" type="button" data-view="library">לפתוח את מחברת הלימוד <span aria-hidden="true">←</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="yin-yang">☯</div></div>
+    </section>
+
+    <section aria-labelledby="courses-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="courses-title">המסלול שלך</h2>
+          <p>בחרו יחידה והתחילו לתרגל בקצב שלכם.</p>
+        </div>
+        <button class="section-link" type="button" data-view="progress">צפייה בהתקדמות ←</button>
+      </div>
+      <div class="course-grid">${courses.map(renderCourseCard).join("")}</div>
+    </section>
+
+    <aside class="learning-tip">
+      <span class="tip-icon" aria-hidden="true">✦</span>
+      <div>
+        <strong>טיפ ללמידה</strong>
+        <p>נסו לקשר בין המיקום לתפקוד, ואז בחנו את עצמכם בלי להציץ. אפשר לחזור על כל שיעור מתי שרוצים.</p>
+      </div>
+    </aside>
+  `;
+}
+
+function renderLibrary() {
+  content.innerHTML = `
+    <p class="eyebrow"><span aria-hidden="true">▤</span> מחברת הלימוד</p>
+    <h1 class="page-title">החומר שלך, במקום אחד</h1>
+    <p class="page-lead">סיכום קצר מתוך הדוגמאות שסיפקת. אפשר לחזור לכאן לפני תרגול.</p>
+
+    <div class="section-heading">
+      <div>
+        <h2>נקודות SP — מיקום ותפקוד</h2>
+        <p>תזכורת למיקומים ולתפקודים המופיעים בחומר הלימוד.</p>
+      </div>
+      <button class="section-link" type="button" data-start-lesson="points">לתרגול ←</button>
+    </div>
+    <div class="study-table-wrap">
+      <table class="study-table">
+        <thead><tr><th>נקודה</th><th>מיקום</th><th>תפקוד לפי החומר</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="point-badge">SP-6</span></td>
+            <td>3 צון פרוקסימלית למלאולוס המדיאלי, לאורך הגבול האחורי של עצם הטיביה.</td>
+            <td>מפגש שלושת היינים; מאזנת את מרידיאני הרגל ומסלקת לחות.</td>
+          </tr>
+          <tr>
+            <td><span class="point-badge">SP-9</span></td>
+            <td>בגבול התחתון של הקונדיל המדיאלי של הטיביה, בגובה הטוברוסיטי של הטיביה.</td>
+            <td>מפזרת לחות וסטגנציה של לחות, בעיקר במחמם התחתון.</td>
+          </tr>
+          <tr>
+            <td><span class="point-badge">SP-10</span></td>
+            <td>2 צון פרוקסימלית לגבול העליון־מדיאלי של הפיקה, על גבעת הווסטוס מדיאליס.</td>
+            <td>מקררת, מטהרת, מניעה ומחזקת את הדם.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>נקודות ST — מיקום ותפקוד</h2>
+        <p>תזכורת לנקודות ולתיאורים מתוך חומר הלימוד שלך.</p>
+      </div>
+      <button class="section-link" type="button" data-start-lesson="st-points">לתרגול ←</button>
+    </div>
+    <div class="study-table-wrap">
+      <table class="study-table">
+        <thead><tr><th>נקודה</th><th>מיקום</th><th>תפקוד לפי החומר</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="point-badge">ST-25</span></td>
+            <td>2 צון לטרלית לטבור.</td>
+            <td>מסדירה את פעולת המעיים ועיקרית לבעיות עיכול.</td>
+          </tr>
+          <tr>
+            <td><span class="point-badge">ST-36</span></td>
+            <td>3 צון דיסטלית ל-ST-35 ומתחת לפיקה; צון אחד לטרלית לרכס הקדמי של הטיביה.</td>
+            <td>Zu San Li; מחזקת במצבי חולשה וחסר.</td>
+          </tr>
+          <tr>
+            <td><span class="point-badge">ST-40</span></td>
+            <td>אצבע אחת לטרלית ל-ST-38, שנמצאת 8 צון דיסטלית ל-ST-35, ולטרלית לרכס הקדמי של הטיביה.</td>
+            <td>מסלקת ליחה וחום מהקיבה.</td>
+          </tr>
+          <tr>
+            <td><span class="point-badge">ST-44</span></td>
+            <td>חצי צון פרוקסימלית לקצה העור שבין הבהונות השנייה והשלישית.</td>
+            <td>מסלקת חום, לחות ומלאות מהקיבה ומהמעיים.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h2>סימפטום ואזור — דוגמת קשרים מסורתיים</h2>
+        <p>הקשרים הבאים מופיעים בדוגמה שלך ואינם כלי לאבחון.</p>
+      </div>
+      <button class="section-link" type="button" data-start-lesson="patterns">לתרגול ←</button>
+    </div>
+    <div class="study-table-wrap">
+      <table class="study-table">
+        <thead><tr><th>סימפטום בדוגמה</th><th>אזור / איבר לפי הדוגמה</th></tr></thead>
+        <tbody>
+          <tr><td>כאבי ראש ברקות</td><td><div class="organ-tags"><span class="organ-tag">כיס מרה</span><span class="organ-tag">כבד</span></div></td></tr>
+          <tr><td>נטייה לקוצר רוח</td><td><div class="organ-tags"><span class="organ-tag">כבד</span></div></td></tr>
+          <tr><td>כאבי ראש קדמיים</td><td><div class="organ-tags"><span class="organ-tag">קיבה</span><span class="organ-tag">מעי גס</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderProgress() {
+  const completed = state.completed.length;
+  const completedRows = state.completed
+    .map((id) => courses.find((course) => course.id === id))
+    .filter(Boolean)
+    .map(
+      (course) => `
+        <div class="progress-item">
+          <span aria-hidden="true">${course.icon}</span>
+          <div><strong>${course.title}</strong><small>הושלם · ${course.questions.length} שאלות נענו</small></div>
+          <span class="organ-tag">הושלם</span>
+        </div>
+      `,
+    )
+    .join("");
+
+  content.innerHTML = `
+    <p class="eyebrow"><span aria-hidden="true">◷</span> מסע אישי</p>
+    <h1 class="page-title">ההתקדמות שלך</h1>
+    <p class="page-lead">כל תרגול קטן מצטבר. הנתונים נשמרים בדפדפן שלך.</p>
+    <div class="progress-summary">
+      <div class="summary-card"><span>נקודות ניסיון</span><strong>${state.xp} ✦</strong></div>
+      <div class="summary-card"><span>שיעורים שהושלמו</span><strong>${completed} / ${courses.length}</strong></div>
+      <div class="summary-card"><span>רצף לימוד נוכחי</span><strong>${state.streak} 🔥</strong></div>
+    </div>
+    <section class="progress-panel">
+      <h2>היחידות שלך</h2>
+      ${
+        completedRows ||
+        `<div class="empty-progress">עוד לא הושלם שיעור במסע הזה.<br />בחרו יחידה במסלול כדי להתחיל לצבור נקודות ניסיון.</div>`
+      }
+    </section>
+    <aside class="learning-tip">
+      <span class="tip-icon" aria-hidden="true">ⓘ</span>
+      <div><strong>המידע נשאר אצלך</strong><p>ההתקדמות נשמרת באחסון המקומי של הדפדפן. ניקוי נתוני האתר עשוי למחוק אותה.</p></div>
+    </aside>
+  `;
+}
+
+function renderView(view = currentView) {
+  currentView = view;
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.classList.toggle("is-active", link.dataset.view === view);
+  });
+
+  if (view === "library") renderLibrary();
+  else if (view === "progress") renderProgress();
+  else renderPath();
+  updateStats();
+}
+
+function startLesson(courseId) {
+  activeCourse = courses.find((course) => course.id === courseId);
+  if (!activeCourse) return;
+
+  questionIndex = 0;
+  correctAnswers = 0;
+  currentHearts = 5;
+  hasAnswered = false;
+  modal.hidden = false;
+  renderQuestion();
+  updateStats();
+  document.querySelector("#close-lesson").focus();
+}
+
+function renderQuestion() {
+  const question = activeCourse.questions[questionIndex];
+  const progress = (questionIndex / activeCourse.questions.length) * 100;
+  document.querySelector("#lesson-progress-fill").style.width = `${progress}%`;
+  document.querySelector("#lesson-progress").textContent =
+    `שאלה ${questionIndex + 1} מתוך ${activeCourse.questions.length} · ${activeCourse.title}`;
+
+  stage.innerHTML = `
+    <p class="question-kicker">${question.kicker}</p>
+    <h2 class="question-title" id="lesson-title">${question.title}</h2>
+    <p class="question-context">${question.context}</p>
+    <div class="answer-list">
+      ${question.options
+        .map(
+          (option, index) => `
+            <button class="answer-option" type="button" data-answer="${index}">
+              <span class="answer-letter">${["א", "ב", "ג"][index]}</span>
+              <span class="answer-text">${option}</span>
+            </button>
+          `,
+        )
+        .join("")}
+    </div>
+    <div id="answer-feedback" aria-live="polite"></div>
+  `;
+  hasAnswered = false;
+}
+
+function chooseAnswer(answerIndex) {
+  if (hasAnswered) return;
+  hasAnswered = true;
+
+  const question = activeCourse.questions[questionIndex];
+  const isCorrect = answerIndex === question.answer;
+  if (isCorrect) correctAnswers += 1;
+  else currentHearts = Math.max(0, currentHearts - 1);
+
+  stage.querySelectorAll(".answer-option").forEach((button, index) => {
+    button.disabled = true;
+    if (index === question.answer) button.classList.add("is-correct");
+    else if (index === answerIndex) button.classList.add("is-wrong");
+  });
+
+  const feedback = document.querySelector("#answer-feedback");
+  feedback.innerHTML = `
+    <div class="feedback-box ${isCorrect ? "" : "is-wrong"}">
+      <span class="feedback-mark" aria-hidden="true">${isCorrect ? "✓" : "!"}</span>
+      <div>
+        <strong>${isCorrect ? "נכון מאוד!" : "עוד ניסיון קטן — הנה התשובה"}</strong>
+        <p>${question.explanation}</p>
+      </div>
+    </div>
+    <div class="continue-row">
+      <button class="secondary-button" type="button" data-continue>
+        ${questionIndex === activeCourse.questions.length - 1 ? "לסיום השיעור" : "ממשיכים"}
+        <span aria-hidden="true">←</span>
+      </button>
+    </div>
+  `;
+  updateStats();
+  feedback.querySelector("[data-continue]").focus();
+}
+
+function finishLesson() {
+  const firstCompletion = !state.completed.includes(activeCourse.id);
+  const earnedXp = correctAnswers * 10;
+  state.xp += earnedXp;
+  if (firstCompletion) state.completed.push(activeCourse.id);
+  const today = getLocalDateKey();
+  if (state.lastVisit !== today) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    state.streak = state.lastVisit === getLocalDateKey(yesterday) ? state.streak + 1 : 1;
+    state.lastVisit = today;
+  }
+  currentHearts = 5;
+  saveState();
+  updateStats();
+  document.querySelector("#lesson-progress-fill").style.width = "100%";
+  document.querySelector("#lesson-progress").textContent = "כל הכבוד — השלמתם את היחידה";
+  stage.innerHTML = `
+    <div class="lesson-complete">
+      <div class="complete-icon" aria-hidden="true">✓</div>
+      <h2 id="lesson-title">שיעור הושלם!</h2>
+      <p>ענית נכון על ${correctAnswers} מתוך ${activeCourse.questions.length} שאלות. ממשיכים ללמוד בקצב שלך.</p>
+      <div class="complete-xp">+${earnedXp} נקודות ניסיון ✦</div>
+      <button class="secondary-button" type="button" data-finish>חזרה למסלול הלימוד</button>
+    </div>
+  `;
+}
+
+function closeLesson() {
+  modal.hidden = true;
+  activeCourse = null;
+  renderView(currentView);
+}
+
+document.addEventListener("click", (event) => {
+  const viewButton = event.target.closest("[data-view]");
+  if (viewButton) {
+    event.preventDefault();
+    renderView(viewButton.dataset.view);
+    return;
+  }
+
+  const lessonButton = event.target.closest("[data-start-lesson]");
+  if (lessonButton) {
+    startLesson(lessonButton.dataset.startLesson);
+    return;
+  }
+
+  const answerButton = event.target.closest("[data-answer]");
+  if (answerButton) {
+    chooseAnswer(Number(answerButton.dataset.answer));
+    return;
+  }
+
+  if (event.target.closest("[data-continue]")) {
+    questionIndex += 1;
+    if (questionIndex < activeCourse.questions.length) renderQuestion();
+    else finishLesson();
+    return;
+  }
+
+  if (event.target.closest("[data-finish]")) closeLesson();
+});
+
+document.querySelector("#close-lesson").addEventListener("click", closeLesson);
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) closeLesson();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !modal.hidden) closeLesson();
+});
+
+renderView("path");

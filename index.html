@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Traditional_Chinese_medicine — משחק לימוד קצר על נקודות דיקור ורפואה סינית מסורתית."
+    />
+    <title>Traditional_Chinese_medicine — לומדים רפואה סינית</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="ניווט ראשי">
+        <a class="brand" href="#" data-view="path" aria-label="Traditional_Chinese_medicine, למסלול הלימוד">
+          <span class="brand-mark" aria-hidden="true">經</span>
+          <span class="brand-copy">
+            <strong>Traditional_Chinese_medicine</strong>
+            <small>לומדים צעד־צעד</small>
+          </span>
+        </a>
+
+        <div class="profile-card">
+          <div class="avatar" aria-hidden="true">☯</div>
+          <div>
+            <strong>הלומד.ת</strong>
+            <span>מסע מתחיל</span>
+          </div>
+          <span class="profile-level" id="level-label">דרגה 1</span>
+        </div>
+
+        <nav class="main-nav" aria-label="תפריט">
+          <button class="nav-link is-active" type="button" data-view="path">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span>מסלול הלימוד</span>
+          </button>
+          <button class="nav-link" type="button" data-view="library">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>מחברת הלימוד</span>
+          </button>
+          <button class="nav-link" type="button" data-view="progress">
+            <span class="nav-icon" aria-hidden="true">◷</span>
+            <span>ההתקדמות שלי</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <p>כמה דקות ביום — ועוד מושג מתחבר.</p>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          הלמידה נשמרת במכשיר הזה
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">經</span>
+            <strong>Traditional_Chinese_medicine</strong>
+          </div>
+          <p class="topbar-date" id="welcome-date">המסע שלך מתחיל כאן</p>
+          <div class="topbar-stats" aria-label="הנתונים שלך">
+            <div class="stat-pill streak-pill" title="רצף לימוד">
+              <span aria-hidden="true">🔥</span>
+              <strong id="streak-count">1</strong>
+              <span class="stat-label">רצף</span>
+            </div>
+            <div class="stat-pill xp-pill" title="נקודות ניסיון">
+              <span aria-hidden="true">✦</span>
+              <strong id="xp-count">0</strong>
+              <span class="stat-label">נ״נ</span>
+            </div>
+            <div class="stat-pill heart-pill" title="לבבות לשיעור">
+              <span aria-hidden="true">♥</span>
+              <strong id="heart-count">5</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="content-wrap" id="app-content" tabindex="-1"></div>
+        <footer class="disclaimer">
+          <span aria-hidden="true">ⓘ</span>
+          חומר לימודי על מושגים במסורת הרפואה הסינית בלבד — אינו אבחון, ייעוץ או תחליף לטיפול רפואי.
+        </footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="lesson-modal" hidden>
+      <section
+        class="lesson-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="lesson-title"
+        aria-describedby="lesson-progress"
+      >
+        <div class="lesson-topline">
+          <button class="close-lesson" id="close-lesson" type="button" aria-label="סגירת השיעור">×</button>
+          <div class="lesson-progress-track" aria-hidden="true">
+            <span id="lesson-progress-fill"></span>
+          </div>
+          <span class="lesson-hearts"><span aria-hidden="true">♥</span> <b id="lesson-hearts-count">5</b></span>
+        </div>
+        <p class="lesson-progress" id="lesson-progress"></p>
+        <div id="lesson-stage"></div>
+      </section>
+    </div>
+  </body>
+</html>
