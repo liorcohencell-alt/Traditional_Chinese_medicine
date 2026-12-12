@@ -19,17 +19,32 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Prepare site
-        run: |
-          mkdir -p dist
-          cp index.html styles.css app.js dist/
-          touch dist/.nojekyll
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs');
+            fs.mkdirSync('dist', { recursive: true });
+
+            for (const file of ['index.html', 'styles.css', 'app.js']) {
+              const { data } = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path: file,
+                ref: context.sha,
+              });
+
+              if (Array.isArray(data) || data.type !== 'file') {
+                throw new Error(`Expected ${file} to be a file.`);
+              }
+
+              fs.writeFileSync(`dist/${file}`, Buffer.from(data.content, data.encoding));
+            }
+
+            fs.writeFileSync('dist/.nojekyll', '');
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
