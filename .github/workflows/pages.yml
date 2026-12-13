@@ -1,4 +1,4 @@
-name: Deploy Traditional_Chinese_medicine
+name: Deploy Traditional Chinese medicine
 
 on:
   push:

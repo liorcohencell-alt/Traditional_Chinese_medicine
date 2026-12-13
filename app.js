@@ -609,10 +609,15 @@ function loadState() {
 
 let state = loadState();
 let activeCourse = null;
+let activeQuestions = [];
+let reviewQuestions = [];
 let questionIndex = 0;
+let initialQuestionCount = 0;
 let correctAnswers = 0;
 let currentHearts = 5;
 let hasAnswered = false;
+let isReviewRound = false;
+let advanceTimeout = null;
 let currentView = "path";
 
 const content = document.querySelector("#app-content");
@@ -625,6 +630,15 @@ function saveState() {
 
 function getCompletedCount(courseId) {
   return state.completed.includes(courseId) ? 1 : 0;
+}
+
+function shuffleQuestions(questions) {
+  const shuffled = questions.slice();
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
 }
 
 function updateStats() {
@@ -863,13 +877,19 @@ function renderView(view = currentView) {
 }
 
 function startLesson(courseId) {
+  clearTimeout(advanceTimeout);
+  advanceTimeout = null;
   activeCourse = courses.find((course) => course.id === courseId);
   if (!activeCourse) return;
 
+  activeQuestions = shuffleQuestions(activeCourse.questions);
+  reviewQuestions = [];
   questionIndex = 0;
+  initialQuestionCount = activeQuestions.length;
   correctAnswers = 0;
   currentHearts = 5;
   hasAnswered = false;
+  isReviewRound = false;
   modal.hidden = false;
   renderQuestion();
   updateStats();
@@ -877,16 +897,23 @@ function startLesson(courseId) {
 }
 
 function renderQuestion() {
-  const question = activeCourse.questions[questionIndex];
-  const progress = (questionIndex / activeCourse.questions.length) * 100;
+  const question = activeQuestions[questionIndex];
+  const progress = isReviewRound
+    ? 90 + (questionIndex / activeQuestions.length) * 10
+    : (questionIndex / initialQuestionCount) * 90;
   document.querySelector("#lesson-progress-fill").style.width = `${progress}%`;
   document.querySelector("#lesson-progress").textContent =
-    `שאלה ${questionIndex + 1} מתוך ${activeCourse.questions.length} · ${activeCourse.title}`;
+    `${isReviewRound ? "חזרה" : "שאלה"} ${questionIndex + 1} מתוך ${
+      isReviewRound ? activeQuestions.length : initialQuestionCount
+    } · ${activeCourse.title}`;
 
   stage.innerHTML = `
     <p class="question-kicker">${question.kicker}</p>
     <h2 class="question-title" id="lesson-title">${question.title}</h2>
-    <p class="question-context">${question.context}</p>
+    <details class="question-hint">
+      <summary>רמז</summary>
+      <p class="question-context">${question.context}</p>
+    </details>
     <div class="answer-list">
       ${question.options
         .map(
@@ -902,16 +929,20 @@ function renderQuestion() {
     <div id="answer-feedback" aria-live="polite"></div>
   `;
   hasAnswered = false;
+  stage.querySelector(".answer-option").focus();
 }
 
 function chooseAnswer(answerIndex) {
   if (hasAnswered) return;
   hasAnswered = true;
 
-  const question = activeCourse.questions[questionIndex];
+  const question = activeQuestions[questionIndex];
   const isCorrect = answerIndex === question.answer;
   if (isCorrect) correctAnswers += 1;
-  else currentHearts = Math.max(0, currentHearts - 1);
+  else {
+    currentHearts = Math.max(0, currentHearts - 1);
+    reviewQuestions.push(question);
+  }
 
   stage.querySelectorAll(".answer-option").forEach((button, index) => {
     button.disabled = true;
@@ -919,24 +950,59 @@ function chooseAnswer(answerIndex) {
     else if (index === answerIndex) button.classList.add("is-wrong");
   });
 
+  const continueLabel =
+    questionIndex === activeQuestions.length - 1
+      ? reviewQuestions.length > 0
+        ? "לסבב החזרה"
+        : "לסיום השיעור"
+      : "ממשיכים";
   const feedback = document.querySelector("#answer-feedback");
   feedback.innerHTML = `
     <div class="feedback-box ${isCorrect ? "" : "is-wrong"}">
       <span class="feedback-mark" aria-hidden="true">${isCorrect ? "✓" : "!"}</span>
       <div>
-        <strong>${isCorrect ? "נכון מאוד!" : "עוד ניסיון קטן — הנה התשובה"}</strong>
+        <strong>${isCorrect ? "נכון מאוד!" : "לא הפעם — התשובה הנכונה מסומנת"}</strong>
         <p>${question.explanation}</p>
       </div>
     </div>
-    <div class="continue-row">
-      <button class="secondary-button" type="button" data-continue>
-        ${questionIndex === activeCourse.questions.length - 1 ? "לסיום השיעור" : "ממשיכים"}
-        <span aria-hidden="true">←</span>
-      </button>
-    </div>
+    ${
+      isCorrect
+        ? ""
+        : `
+          <div class="continue-row">
+            <button class="secondary-button" type="button" data-continue>
+              ${continueLabel}
+              <span aria-hidden="true">←</span>
+            </button>
+          </div>
+        `
+    }
   `;
   updateStats();
-  feedback.querySelector("[data-continue]").focus();
+  if (isCorrect) advanceTimeout = setTimeout(advanceQuestion, 700);
+  else feedback.querySelector("[data-continue]").focus();
+}
+
+function advanceQuestion() {
+  advanceTimeout = null;
+  if (!activeCourse || modal.hidden) return;
+
+  questionIndex += 1;
+  if (questionIndex < activeQuestions.length) {
+    renderQuestion();
+    return;
+  }
+
+  if (reviewQuestions.length > 0) {
+    activeQuestions = shuffleQuestions(reviewQuestions);
+    reviewQuestions = [];
+    questionIndex = 0;
+    isReviewRound = true;
+    renderQuestion();
+    return;
+  }
+
+  finishLesson();
 }
 
 function finishLesson() {
@@ -968,8 +1034,12 @@ function finishLesson() {
 }
 
 function closeLesson() {
+  clearTimeout(advanceTimeout);
+  advanceTimeout = null;
   modal.hidden = true;
   activeCourse = null;
+  activeQuestions = [];
+  reviewQuestions = [];
   renderView(currentView);
 }
 
@@ -994,9 +1064,7 @@ document.addEventListener("click", (event) => {
   }
 
   if (event.target.closest("[data-continue]")) {
-    questionIndex += 1;
-    if (questionIndex < activeCourse.questions.length) renderQuestion();
-    else finishLesson();
+    advanceQuestion();
     return;
   }
 

@@ -938,8 +938,29 @@ h1 {
   line-height: 1.4;
 }
 
-.question-context {
+.question-hint {
   margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.question-hint summary {
+  display: inline-flex;
+  padding: 7px 11px;
+  border: 1px solid #e6e7ea;
+  border-radius: 9px;
+  color: var(--purple);
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.question-hint summary::-webkit-details-marker {
+  display: none;
+}
+
+.question-context {
+  margin: 8px 0 0;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.7;

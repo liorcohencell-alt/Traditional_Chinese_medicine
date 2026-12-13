@@ -1,4 +1,4 @@
-# Traditional_Chinese_medicine
+# Traditional Chinese medicine
 
 A Hebrew, right-to-left study game about traditional Chinese medicine, including short quizzes on point locations and functions.
 
