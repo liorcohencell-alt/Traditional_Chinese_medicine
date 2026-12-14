@@ -975,7 +975,7 @@ function renderQuestion() {
         .map(
           (option, index) => `
             <button class="answer-option" type="button" data-answer="${index}">
-              <span class="answer-letter">${["א", "ב", "ג"][index]}</span>
+              <span class="answer-letter">${["א", "ב", "ג", "ד"][index]}</span>
               <span class="answer-text">${option}</span>
             </button>
           `,
