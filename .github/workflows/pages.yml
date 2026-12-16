@@ -31,7 +31,7 @@ jobs:
             const fs = require('fs');
             fs.mkdirSync('dist', { recursive: true });
 
-            for (const file of ['index.html', 'styles.css', 'app.js']) {
+            for (const file of ['index.html', 'styles.css', 'app.js', 'map game 2.jpg']) {
               const { data } = await github.rest.repos.getContent({
                 owner: context.repo.owner,
                 repo: context.repo.repo,

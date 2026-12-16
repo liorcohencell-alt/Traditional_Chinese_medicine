@@ -618,6 +618,397 @@ h1 {
   font-weight: 750;
 }
 
+.path-view-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 12px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f3f2ef;
+}
+
+.path-view-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.path-view-button.is-active {
+  background: white;
+  color: var(--purple-dark);
+  box-shadow: 0 1px 4px rgba(44, 44, 74, 0.1);
+}
+
+.path-view-button > span {
+  font-size: 15px;
+}
+
+.path-section {
+  margin-top: 18px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.path-section + .path-section {
+  margin-top: 22px;
+}
+
+.path-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+.path-chapter {
+  margin: 0 0 5px;
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.path-section-heading h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.path-section-description {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.path-section-progress {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: var(--purple-soft);
+  color: var(--purple-dark);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.path-section-metal .path-chapter {
+  color: #26734c;
+}
+
+.path-section-metal .path-section-progress {
+  background: #e9f7ef;
+  color: #26734c;
+}
+
+.path-layout-cards .course-grid {
+  gap: 12px;
+}
+
+.path-layout-cards .course-card {
+  min-height: 190px;
+}
+
+.trail-map {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 9px 0;
+}
+
+.trail-map::before {
+  position: absolute;
+  inset-block: 20px;
+  inset-inline-start: 50%;
+  border-inline-start: 4px dotted #c7b9f4;
+  content: "";
+}
+
+.trail-stop {
+  position: relative;
+  display: flex;
+  min-height: 72px;
+}
+
+.trail-stop:nth-child(odd) {
+  justify-content: flex-start;
+}
+
+.trail-stop:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.trail-stop .map-course-node {
+  width: min(46%, 390px);
+}
+
+.map-course-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 10px;
+  min-height: 70px;
+  padding: 10px 12px;
+  border: 1px solid #e7e4f0;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 5px 15px rgba(44, 44, 74, 0.06);
+  cursor: pointer;
+  text-align: right;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.map-course-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(44, 44, 74, 0.11);
+}
+
+.map-node-marker {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 2px solid #c9bdf5;
+  border-radius: 50%;
+  background: #f4f1ff;
+  color: var(--purple-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.map-course-node.is-complete .map-node-marker {
+  border-color: #8dd0a8;
+  background: #eaf8ef;
+  color: #26734c;
+}
+
+.map-node-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.map-node-copy strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.map-node-copy small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.map-node-action {
+  color: var(--purple);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.world-map-board {
+  position: relative;
+  overflow: hidden;
+  min-height: 195px;
+  padding: 22px;
+  border: 1px solid #d5e8d7;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 18% 82%, rgba(108, 183, 132, 0.25) 0 16%, transparent 17%),
+    radial-gradient(ellipse at 83% 18%, rgba(108, 183, 132, 0.22) 0 13%, transparent 14%),
+    linear-gradient(145deg, #f3f8e9, #e8f4eb 48%, #f8f3df);
+}
+
+.path-section-metal .world-map-board {
+  border-color: #cfe2e6;
+  background:
+    radial-gradient(ellipse at 18% 82%, rgba(83, 163, 165, 0.2) 0 16%, transparent 17%),
+    radial-gradient(ellipse at 83% 18%, rgba(83, 163, 165, 0.18) 0 13%, transparent 14%),
+    linear-gradient(145deg, #edf5f2, #e7f2f5 48%, #f5f2e5);
+}
+
+.world-map-decoration {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 19px;
+  color: rgba(76, 136, 91, 0.36);
+  font-size: 26px;
+}
+
+.path-section-metal .world-map-decoration {
+  color: rgba(54, 126, 137, 0.37);
+}
+
+.world-map-nodes {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: center;
+  gap: 14px;
+}
+
+.world-map-nodes .map-course-node {
+  min-height: 76px;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.path-section-earth .world-map-nodes .map-course-node:nth-child(even) {
+  margin-top: 16px;
+}
+
+.path-section-metal .world-map-nodes .map-course-node:nth-child(odd) {
+  margin-top: 12px;
+}
+
+.map-game-section {
+  padding: 22px;
+}
+
+.map-game-board {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 680px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  border: 1px solid #d8d1bd;
+  border-radius: 20px;
+  background: #e8e4d3;
+  box-shadow: 0 12px 30px rgba(58, 65, 53, 0.12);
+}
+
+.map-game-board > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-game-stop {
+  position: absolute;
+  z-index: 1;
+  left: var(--stone-x);
+  top: var(--stone-y);
+  width: 0;
+  height: 0;
+}
+
+.map-game-stone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  width: clamp(34px, 10vw, 68px);
+  aspect-ratio: 1;
+  padding: 0;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.map-game-stone:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.map-game-stone > span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 5px rgba(0, 0, 0, 0.8);
+}
+
+.map-game-stone.is-complete > span {
+  background: transparent;
+}
+
+.map-game-label {
+  position: absolute;
+  top: 0;
+  width: max-content;
+  max-width: 150px;
+  padding: 7px 10px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 10px rgba(44, 44, 74, 0.14);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.map-game-stop[data-label-side="right"] .map-game-label {
+  left: 31px;
+}
+
+.map-game-stop[data-label-side="left"] .map-game-label {
+  right: 31px;
+}
+
+.map-game-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 680px);
+  margin: 14px auto 0;
+}
+
+.map-game-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: white;
+  cursor: pointer;
+  text-align: right;
+}
+
+.map-game-legend-item > span {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--purple-soft);
+  color: var(--purple-dark);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.map-game-legend-item strong {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+
 .course-card:nth-child(2) .course-action button {
   background: #eaf7ef;
   color: #26734c;
@@ -1270,6 +1661,92 @@ h1 {
 
   .course-card {
     min-height: 192px;
+  }
+
+  .path-section {
+    padding: 14px;
+  }
+
+  .path-section-heading {
+    align-items: flex-start;
+  }
+
+  .path-section-heading h3 {
+    font-size: 14px;
+  }
+
+  .path-section-progress {
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .path-view-switcher {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .path-view-button {
+    justify-content: center;
+    gap: 4px;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  .trail-map::before {
+    inset-inline-start: 18px;
+  }
+
+  .trail-stop,
+  .trail-stop:nth-child(odd),
+  .trail-stop:nth-child(even) {
+    justify-content: flex-start;
+    padding-inline-start: 34px;
+  }
+
+  .trail-stop .map-course-node {
+    width: 100%;
+  }
+
+  .world-map-board {
+    padding: 15px;
+  }
+
+  .map-game-section {
+    padding: 13px;
+  }
+
+  .map-game-board {
+    border-radius: 14px;
+  }
+
+  .map-game-stone > span {
+    width: 27px;
+    height: 27px;
+    font-size: 12px;
+  }
+
+  .map-game-label {
+    display: none;
+  }
+
+  .map-game-legend {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .map-game-legend-item {
+    padding: 8px 10px;
+  }
+
+  .world-map-nodes {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .path-section-earth .world-map-nodes .map-course-node:nth-child(even),
+  .path-section-metal .world-map-nodes .map-course-node:nth-child(odd) {
+    margin-top: 0;
   }
 
   .section-heading {

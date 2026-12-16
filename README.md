@@ -1,6 +1,6 @@
 # Traditional Chinese medicine
 
-A Hebrew, right-to-left study game about traditional Chinese medicine, including short quizzes on point locations and functions.
+A Hebrew, right-to-left study game about traditional Chinese medicine, with quizzes on SP/ST, LU/LI, HT/PC/SI/TW, KID/UB, and LIV/GB point locations and functions, pathology quizzes for the spleen, lungs, heart, kidneys, and liver, and a separate symptom-and-area practice.
 
 ## Run locally
 
