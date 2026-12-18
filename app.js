@@ -68,6 +68,91 @@ const kidneyPoints = [
     function: "מורידה את הצ'י ומעגנת את הנשימה.",
   },
   {
+    code: "UB-11",
+    location: "T1–T2.",
+    function: "נקודת השפעה על העצמות.",
+  },
+  {
+    code: "UB-12",
+    location: "T2–T3.",
+    function: "רוח טרכיאה.",
+  },
+  {
+    code: "UB-13",
+    location: "T3–T4.",
+    function: "נקודת השפעה על הריאות.",
+  },
+  {
+    code: "UB-14",
+    location: "T4–T5.",
+    function: "נקודת השפעה על מעטפת הלב.",
+  },
+  {
+    code: "UB-15",
+    location: "T5–T6.",
+    function: "נקודת השפעה על הלב.",
+  },
+  {
+    code: "UB-17",
+    location: "T7–T8.",
+    function: "נקודת השפעה על דם וסרעפת.",
+  },
+  {
+    code: "UB-18",
+    location: "T9–T10.",
+    function: "נקודת השפעה על הכבד.",
+  },
+  {
+    code: "UB-19",
+    location: "T10–T11.",
+    function: "נקודת השפעה על כיס המרה.",
+  },
+  {
+    code: "UB-20",
+    location: "T11–T12.",
+    function: "נקודת השפעה על הטחול.",
+  },
+  {
+    code: "UB-21",
+    location: "T12–L1.",
+    function: "נקודת השפעה על הקיבה.",
+  },
+  {
+    code: "UB-22",
+    location: "L1–L2.",
+    function: "נקודת השפעה על המחמם המשולש.",
+  },
+  {
+    code: "UB-23",
+    location: "L2–L3.",
+    function: "נקודת השפעה על הכליות.",
+  },
+  {
+    code: "UB-24",
+    location: "L3–L4.",
+    function: "נקודת Shu במשבצת ים הצ'י.",
+  },
+  {
+    code: "UB-25",
+    location: "L4–L5.",
+    function: "נקודת השפעה על המעי הגס.",
+  },
+  {
+    code: "UB-26",
+    location: "L5–S1.",
+    function: "גב תחתון.",
+  },
+  {
+    code: "UB-27",
+    location: "S1–S2.",
+    function: "נקודת השפעה על המעי הדק. בגובה הפורמן ה1.",
+  },
+  {
+    code: "UB-28",
+    location: "S2–S3.",
+    function: "נקודת השפעה על שלפוחית השתן. בגובה הפורמן ה2.",
+  },
+  {
     code: "UB-36",
     location: "בנקודת האמצע של קפל הישבן (gluteal fold).",
     function: "משויכת לטחורים ולכאבי גב תחתון.",
@@ -166,6 +251,31 @@ function buildPointQuestions(points) {
       },
     ];
   });
+}
+
+function createNotebookCategoryQuestions() {
+  return [
+    { kicker: "רוח חיצונית", title: "נק לרוח חיצונית: איזו נקודה מהבאות מופיעה ברשימה?", options: ["LU-7.", "SP-9.", "UB-28."], answer: 0, explanation: "LU-7 מופיעה ברשימת הרוח החיצונית." },
+    { kicker: "רוח חיצונית", title: "נק לרוח חיצונית: איזו נקודה מהבאות מופיעה ברשימה?", options: ["LI-20.", "ST-44.", "UB-24."], answer: 0, explanation: "LI-20 מופיעה ברשימת הרוח החיצונית." },
+    { kicker: "רוח חיצונית", title: "נק לרוח חיצונית: איזו נקודה מהבאות מופיעה ברשימה?", options: ["TW-5.", "SP-6.", "UB-60."], answer: 0, explanation: "TW-5 מופיעה ברשימת הרוח החיצונית." },
+    { kicker: "רוח חיצונית", title: "נק לרוח חיצונית: איזו נקודה נוספת מופיעה ברשימה?", options: ["UB-12.", "LIV-3.", "LU-5."], answer: 0, explanation: "UB-12 מופיעה ברשימת הרוח החיצונית." },
+    { kicker: "רוח חיצונית", title: "נק לרוח חיצונית: איזו נקודה נוספת מופיעה ברשימה?", options: ["LI-4.", "SP-9.", "UB-28."], answer: 0, explanation: "LI-4 מופיעה ברשימת הרוח החיצונית." },
+    { kicker: "לחות / ליחה", title: "נק לחות/ליחה: איזו נקודה מהבאות מופיעה ברשימה?", options: ["SP-6.", "LU-7.", "LI-20."], answer: 0, explanation: "SP-6 מופיעה ברשימת לחות או ליחה." },
+    { kicker: "לחות / ליחה", title: "נק לחות/ליחה: איזו נקודה מהבאות מופיעה ברשימה?", options: ["LU-5.", "TW-5.", "UB-12."], answer: 0, explanation: "LU-5 מופיעה ברשימת לחות או ליחה." },
+    { kicker: "לחות / ליחה", title: "נק לחות/ליחה: איזו נקודה מהבאות מופיעה ברשימה?", options: ["SP-9.", "LI-10.", "UB-24."], answer: 0, explanation: "SP-9 מופיעה ברשימת לחות או ליחה." },
+    { kicker: "לחות / ליחה", title: "נק לחות/ליחה: איזו נקודה מהבאות מופיעה ברשימה?", options: ["ST-40.", "SI-3.", "UB-60."], answer: 0, explanation: "ST-40 מופיעה ברשימת לחות או ליחה." },
+    { kicker: "לחות / ליחה", title: "נק לחות/ליחה: איזו נקודה נוספת מופיעה ברשימה?", options: ["ST-44.", "LU-7.", "LI-20."], answer: 0, explanation: "ST-44 מופיעה ברשימת לחות או ליחה." },
+    { kicker: "חיזוק צ'י", title: "נק לחיזוק צ'י: איזו נקודה מהבאות מופיעה ברשימה?", options: ["LU-9.", "TW-5.", "UB-12."], answer: 0, explanation: "LU-9 מופיעה ברשימת חיזוק צ'י." },
+    { kicker: "חיזוק צ'י", title: "נק לחיזוק צ'י: איזו נקודה מהבאות מופיעה ברשימה?", options: ["LI-10.", "SP-9.", "LI-20."], answer: 0, explanation: "LI-10 מופיעה ברשימת חיזוק צ'י." },
+    { kicker: "חיזוק צ'י", title: "נק לחיזוק צ'י: איזו נקודה מהבאות מופיעה ברשימה?", options: ["ST-36.", "LU-5.", "TW-5."], answer: 0, explanation: "ST-36 מופיעה ברשימת חיזוק צ'י." },
+    { kicker: "חיזוק צ'י", title: "נק לחיזוק צ'י: איזו נקודה נוספת מופיעה ברשימה?", options: ["UB-24.", "UB-12.", "LI-20."], answer: 0, explanation: "UB-24 מופיעה ברשימת חיזוק צ'י." },
+    { kicker: "חיזוק צ'י", title: "נק לחיזוק צ'י: איזו נקודה נוספת מופיעה ברשימה?", options: ["KID-3.", "SP-9.", "TW-5."], answer: 0, explanation: "KID-3 מופיעה ברשימת חיזוק צ'י." },
+    { kicker: "חיזוק צ'י", title: "נק לחיזוק צ'י: איזו נקודה נוספת מופיעה ברשימה?", options: ["UB-20.", "LU-5.", "LI-20."], answer: 0, explanation: "UB-20 מופיעה ברשימת חיזוק צ'י." },
+    { kicker: "שיכוך כאבים", title: "נק לשיכוך כאבים: איזו נקודה מהבאות מופיעה ברשימה?", options: ["LI-4.", "LU-9.", "UB-24."], answer: 0, explanation: "LI-4 מופיעה ברשימת שיכוך כאבים." },
+    { kicker: "שיכוך כאבים", title: "נק לשיכוך כאבים: איזו נקודה מהבאות מופיעה ברשימה?", options: ["SI-3.", "LU-5.", "SP-9."], answer: 0, explanation: "SI-3 מופיעה ברשימת שיכוך כאבים." },
+    { kicker: "שיכוך כאבים", title: "נק לשיכוך כאבים: איזו נקודה מהבאות מופיעה ברשימה?", options: ["UB-60.", "LI-10.", "ST-36."], answer: 0, explanation: "UB-60 מופיעה ברשימת שיכוך כאבים." },
+    { kicker: "שיכוך כאבים", title: "נק לשיכוך כאבים: איזו נקודה מהבאות מופיעה ברשימה?", options: ["LIV-3.", "UB-12.", "LU-7."], answer: 0, explanation: "LIV-3 מופיעה ברשימת שיכוך כאבים." },
+  ];
 }
 
 const courses = [
@@ -1321,6 +1431,145 @@ const courses = [
     ],
   },
   {
+    id: "notebook-point-lists",
+    title: "נקודות לפי מטרת טיפול",
+    subtitle: "תרגול לפי רשימות המחברת: רוח חיצונית, לחות/ליחה, חיזוק צ'י ושיכוך כאבים.",
+    icon: "▤",
+    duration: "כ־7 דקות",
+    count: "20 שאלות",
+    _legacyQuestions: [
+      {
+        kicker: "רשימת נקודות עליונה — צד שמאל",
+        title: "באיזו רשימה מופיעה ST-44 לפי הדף?",
+        context: "התייחסו לרשימות כפי שהן מופיעות בתמונה.",
+        options: ["ברשימה העליונה בצד שמאל.", "ברשימה העליונה בצד ימין.", "ברשימה התחתונה בצד ימין."],
+        answer: 0,
+        explanation: "ST-44 מופיעה ברשימה העליונה בצד שמאל.",
+      },
+      {
+        kicker: "רשימת נקודות עליונה — צד שמאל",
+        title: "איזו נקודה נוספת מופיעה באותה רשימה העליונה לצד שמאל?",
+        options: ["LU-7.", "SP-6.", "UB-12."],
+        answer: 1,
+        explanation: "SP-6 מופיעה ברשימה העליונה בצד שמאל יחד עם ST-44, LU-5, SP-9 ו-ST-40.",
+      },
+      {
+        kicker: "רשימת נקודות עליונה — צד שמאל",
+        title: "איזו נקודה מהבאות רשומה ברשימה העליונה לצד שמאל?",
+        options: ["LU-5.", "LI-20.", "TW-5."],
+        answer: 0,
+        explanation: "LU-5 מופיעה ברשימה העליונה בצד שמאל.",
+      },
+      {
+        kicker: "רשימת נקודות עליונה — צד שמאל",
+        title: "איזו נקודה מהבאות רשומה לצד SP-9 ברשימה העליונה?",
+        options: ["ST-40.", "LI-4.", "UB-60."],
+        answer: 0,
+        explanation: "ברשימה העליונה בצד שמאל מופיעות LU-5, SP-9 ו-ST-40.",
+      },
+      {
+        kicker: "רשימת נקודות עליונה — צד ימין",
+        title: "באיזו רשימה מופיעה LU-7 לפי הדף?",
+        context: "בדקו את הרשימה העליונה בצד ימין.",
+        options: ["רשימה העליונה בצד שמאל.", "רשימה העליונה בצד ימין.", "רשימה התחתונה בצד שמאל."],
+        answer: 1,
+        explanation: "LU-7 מופיעה ברשימה העליונה בצד ימין.",
+      },
+      {
+        kicker: "רשימת נקודות עליונה — צד ימין",
+        title: "איזו נקודה מהבאות מופיעה ברשימה העליונה בצד ימין?",
+        options: ["LI-20.", "SP-9.", "ST-44."],
+        answer: 0,
+        explanation: "LI-20 מופיעה ברשימה העליונה בצד ימין.",
+      },
+      {
+        kicker: "רשימת נקודות עליונה — צד ימין",
+        title: "איזו נקודה מהבאות מופיעה ברשימה העליונה בצד ימין?",
+        options: ["TW-5.", "KID-3.", "UB-28."],
+        answer: 0,
+        explanation: "TW-5 מופיעה ברשימה העליונה בצד ימין.",
+      },
+      {
+        kicker: "רשימת נקודות עליונה — צד ימין",
+        title: "UB-12 מופיעה באיזו חלק ברשימה העליונה?",
+        options: ["צד שמאל.", "צד ימין.", "לא מופיעה בתמונה."],
+        answer: 1,
+        explanation: "UB-12 מופיעה ברשימה העליונה בצד ימין.",
+      },
+      {
+        kicker: "נקודות משותפות",
+        title: "איזו נקודה מופיעה גם ברשימה העליונה בצד ימין וגם ברשימה התחתונה בצד שמאל?",
+        options: ["LI-4.", "LU-9.", "UB-60."],
+        answer: 0,
+        explanation: "LI-4 מופיעה ברשימה העליונה בצד ימין וברשימה התחתונה בצד שמאל.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד שמאל",
+        title: "איזו נקודה מופיעה ברשימה התחתונה בצד שמאל?",
+        options: ["SI-3.", "LU-9.", "UB-24."],
+        answer: 0,
+        explanation: "SI-3 מופיעה ברשימה התחתונה בצד שמאל.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד שמאל",
+        title: "איזו נקודה מופיעה ברשימה התחתונה בצד שמאל?",
+        options: ["UB-60.", "ST-36.", "UB-28."],
+        answer: 0,
+        explanation: "UB-60 מופיעה ברשימה התחתונה בצד שמאל.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד ימין",
+        title: "איזו נקודה מופיעה ברשימה התחתונה בצד ימין?",
+        options: ["LU-9.", "ST-44.", "SI-3."],
+        answer: 0,
+        explanation: "LU-9 מופיעה ברשימה התחתונה בצד ימין.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד ימין",
+        title: "איזו נקודה מהבאות מופיעה ברשימה התחתונה בצד ימין?",
+        options: ["LI-10.", "SP-9.", "LIV-3."],
+        answer: 0,
+        explanation: "LI-10 מופיעה ברשימה התחתונה בצד ימין.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד ימין",
+        title: "איזו נקודה מהבאות מופיעה ברשימה התחתונה בצד ימין?",
+        options: ["UB-24.", "LI-20.", "SP-6."],
+        answer: 0,
+        explanation: "UB-24 מופיעה ברשימה התחתונה בצד ימין.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד שמאל",
+        title: "איזו נקודה מופיעה ברשימה התחתונה בצד שמאל?",
+        options: ["LIV-3.", "LU-9.", "UB-24."],
+        answer: 0,
+        explanation: "LIV-3 מופיעה ברשימה התחתונה בצד שמאל.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד ימין",
+        title: "איזו נקודה מהבאות מופיעה ברשימה התחתונה בצד ימין?",
+        options: ["ST-36.", "SP-9.", "TW-5."],
+        answer: 0,
+        explanation: "ST-36 מופיעה ברשימה התחתונה בצד ימין.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד ימין",
+        title: "איזו נקודה מהבאות מופיעה ברשימה התחתונה בצד ימין?",
+        options: ["KID-3.", "LU-5.", "LI-20."],
+        answer: 0,
+        explanation: "KID-3 מופיעה ברשימה התחתונה בצד ימין.",
+      },
+      {
+        kicker: "רשימה תחתונה — צד ימין",
+        title: "איזו נקודה מהבאות מופיעה ברשימה התחתונה בצד ימין?",
+        options: ["UB-28.", "ST-44.", "SI-3."],
+        answer: 0,
+        explanation: "UB-28 מופיעה ברשימה התחתונה בצד ימין.",
+      },
+    ],
+    questions: createNotebookCategoryQuestions(),
+  },
+  {
     id: "heart-points",
     title: "נקודות HT + PC + SI + TW",
     subtitle: "תרגול משולב במיקום ובתפקוד של נקודות בארבעת המרידיאנים.",
@@ -1500,7 +1749,7 @@ const courses = [
     title: "נקודות KID + UB",
     subtitle: "מיקום ותפקוד של נקודות נבחרות במרידיאני הכליות ושלפוחית השתן.",
     icon: "✧",
-    duration: "כ־10 דקות",
+    duration: "כ־18 דקות",
     count: `${kidneyPoints.length * 3} שאלות`,
     questions: buildPointQuestions(kidneyPoints),
   },
@@ -1895,6 +2144,51 @@ const courses = [
   },
 ];
 
+const secondJourneyCourses = [
+  {
+    id: "tongue-diagnosis",
+    title: "אבחנת לשון",
+    subtitle: "צבע, צורה, חריצים, נפיחות, נקודות אדומות וחיפוי.",
+    icon: "👅",
+    duration: "כ־15 דקות",
+    count: "30 שאלות",
+    questions: [
+      { kicker: "צבע", title: "לשון אדומה עם חיפוי מעידה בדרך כלל על:", options: ["חום ברמת ה-Yin Qi או הדם.", "קור פנימי.", "חסר יאנג בלבד."], answer: 0, explanation: "חיפוי על לשון אדומה נקשר לחום ברמת Yin Qi או הדם." },
+      { kicker: "צבע", title: "לשון אדומה ללא חיפוי מעידה בדרך כלל על:", options: ["חסר יין.", "עודף קור.", "סטגנציה בלבד."], answer: 0, explanation: "לשון אדומה ללא חיפוי מעידה על חסר יין." },
+      { kicker: "חיפוי", title: "חיפוי יבש על לשון אדומה קשור ל:", options: ["חום מעודף שייבש נוזלים.", "קור פנימי.", "חסר דם ללא חום."], answer: 0, explanation: "חיפוי יבש מעיד על חום מעודף שייבש נוזלים." },
+      { kicker: "צבע", title: "לשון אדומה ומקולפת מעידה על:", options: ["חום בקיבה ו/או חסר יין בכליות.", "קור וסטגנציית דם.", "חסר צ'י בטחול."], answer: 0, explanation: "לשון מקולפת ואדומה נקשרת לחום בקיבה ו/או חסר יין בכליות." },
+      { kicker: "צבע", title: "לשון אדומה וסגלגלה מעידה על:", options: ["חום וסטגנציה.", "קור פנימי.", "חסר יין בלבד."], answer: 0, explanation: "לשון אדומה וסגלגלה מעידה על חום וסטגנציה." },
+      { kicker: "צבע", title: "סגלגל אדום מעיד על:", options: ["חום וסטגנציה.", "קור וסטגנציית דם.", "קור פנימי."], answer: 0, explanation: "סגלגל אדום מתואר כחום וסטגנציה." },
+      { kicker: "צבע", title: "סגלגל כחול מעיד על:", options: ["קור וסטגנציית דם.", "חום וסטגנציה.", "חסר יין."], answer: 0, explanation: "סגלגל כחול מתואר כקור וסטגנציית דם." },
+      { kicker: "צבע", title: "לשון כחולה מעידה על:", options: ["קור פנימי.", "חום ברמת הדם.", "חום בקיבה."], answer: 0, explanation: "לשון כחולה מעידה על קור פנימי." },
+      { kicker: "לשון חיוורת", title: "לשון חיוורת ויבשה מעידה על:", options: ["חסר דם.", "חסר יאנג.", "עודף לחות."], answer: 0, explanation: "לשון חיוורת יבשה מתוארת כחסר דם." },
+      { kicker: "לשון חיוורת", title: "לשון חיוורת ורטובה מעידה על:", options: ["חסר יאנג.", "חסר דם.", "חסר יין."], answer: 0, explanation: "לשון חיוורת רטובה מתוארת כחסר יאנג." },
+      { kicker: "צורה", title: "לשון נפוחה מעידה בעיקר על:", options: ["בעיה בנוזלים וחסר יאנג.", "חסר יין בלבד.", "עודף אש בלבד."], answer: 0, explanation: "נפיחות קשורה לבעיה בנוזלים וחסר יאנג." },
+      { kicker: "גבולות", title: "סימני שיניים בשוליים מעידים בדרך כלל על:", options: ["חסר צ'י בטחול.", "חסר יין בכבד.", "חום בקיבה."], answer: 0, explanation: "סימני שיניים נקשרים לחסר צ'י בטחול." },
+      { kicker: "חריצים", title: "חריצים בלשון מעידים בדרך כלל על:", options: ["חסר בחומר; לרוב חסר יין.", "עודף חום בלבד.", "קור פנימי בלבד."], answer: 0, explanation: "חריצים מתוארים כחסר בחומר, לרוב יין." },
+      { kicker: "צורה", title: "לשון ארוכה מתוארת כ:", options: ["עודף.", "חסר.", "חסר נוזלים בלבד."], answer: 0, explanation: "לשון ארוכה נקשרת לעודף." },
+      { kicker: "צורה", title: "לשון קצרה ומצומקת יכולה להעיד על:", options: ["חסר נוזלים.", "עודף צ'י בטחול.", "חסר יאנג בלבד."], answer: 0, explanation: "לשון קצרה ומצומקת נקשרת לחסר נוזלים." },
+      { kicker: "טיפ", title: "קצה הלשון כלפי מעלה מעיד על:", options: ["עודף בלב.", "חסר בלב.", "חסר דם בכליות."], answer: 0, explanation: "הטיפ כלפי מעלה נקשר לעודף בלב." },
+      { kicker: "טיפ", title: "קצה הלשון כלפי מטה מעיד על:", options: ["חסר בלב.", "עודף בלב.", "רוח פנימית בכבד."], answer: 0, explanation: "הטיפ כלפי מטה נקשר לחסר בלב." },
+      { kicker: "נפיחות", title: "נפיחות בטיפ הלשון מעידה על:", options: ["חסר צ'י הלב.", "עלייה של אש בכבד.", "חסר יין הריאות."], answer: 0, explanation: "נפיחות בטיפ הלשון נקשרת לחסר צ'י הלב." },
+      { kicker: "נפיחות", title: "נפיחות בטיפ הלשון עם אודם מעידה על:", options: ["התפרצות אש הלב.", "חסר יאנג.", "חסר דם בכבד."], answer: 0, explanation: "נפיחות בטיפ הלשון עם אודם נקשרת להתפרצות אש הלב." },
+      { kicker: "לשון דקה", title: "לשון דקה ואדומה מעידה על:", options: ["חסר יין.", "חסר דם.", "חסר יאנג."], answer: 0, explanation: "לשון דקה ואדומה נקשרת לחסר יין." },
+      { kicker: "לשון דקה", title: "לשון דקה וחיוורת מעידה על:", options: ["חסר דם.", "חסר יין.", "חום ולחות."], answer: 0, explanation: "לשון דקה וחיוורת נקשרת לחסר דם." },
+      { kicker: "גמישות", title: "לשון נוקשה וחסרת גמישות יכולה להעיד על:", options: ["רוח פנימית בכבד.", "חסר יין הריאות בלבד.", "חסר צ'י בטחול בלבד."], answer: 0, explanation: "לשון נוקשה נקשרת לרוח פנימית בכבד." },
+      { kicker: "תנועה", title: "לשון רועדת עדין יכולה להעיד על:", options: ["חולשה של צ'י או דם.", "עודף חום בלבד.", "קור וסטגנציית דם בלבד."], answer: 0, explanation: "רעד עדין נקשר לחולשה של צ'י/דם." },
+      { kicker: "תנועה", title: "לשון סוטה יכולה להעיד על:", options: ["פגיעה נוירולוגית או רוח של הכבד.", "חסר יין הריאות בלבד.", "חיפוי לבן תקין."], answer: 0, explanation: "לשון סוטה נקשרת לפגיעה נוירולוגית/רוח כבד." },
+      { kicker: "חריצים", title: "חריץ אחד עד הקצה מתואר כ:", options: ["חום בלב מעודף או חסר יין הלב.", "חסר יין הכבד.", "חסר יין הריאות."], answer: 0, explanation: "חריץ אחד עד הקצה נקשר לחום בלב מעודף או חסר יין הלב." },
+      { kicker: "חריצים", title: "חריצים בצדדים מתוארים כ:", options: ["חסר יין הכבד.", "חסר יין הקיבה.", "חסר יאנג בטחול."], answer: 0, explanation: "חריצים בצדדים נקשרים לחסר יין הכבד." },
+      { kicker: "נקודות אדומות", title: "נקודות אדומות בצדדים מעידות בעיקר על:", options: ["חום בכבד.", "קור פנימי.", "חסר יין הקיבה."], answer: 0, explanation: "נקודות אדומות בצדדים נקשרות לחום בכבד." },
+      { kicker: "וורידים", title: "וורידים תת־לשוניים נפוחים וסגולים מעידים על:", options: ["סטגנציה של דם.", "חסר יין.", "קור פנימי בלבד."], answer: 0, explanation: "וורידים נפוחים וסגולים נקשרים לסטגנציה של דם." },
+      { kicker: "חיפוי", title: "חיפוי לבן ועבה בכל הלשון מעיד על:", options: ["לחות במחמם האמצעי.", "חסר יין.", "חום גדול."], answer: 0, explanation: "חיפוי לבן ועבה בכל הלשון נקשר ללחות במחמם האמצעי." },
+      { kicker: "חיפוי", title: "חיפוי צהוב דביק ושמנוני מעיד על:", options: ["חום וליחה.", "רוח קור חיצונית.", "חסר יין בלבד."], answer: 0, explanation: "חיפוי צהוב דביק ושמנוני נקשר לחום וליחה." },
+    ],
+  },
+];
+
+courses.push(...secondJourneyCourses);
+
 const storageKey = "meridian-path-progress-v1";
 
 function getLocalDateKey(date = new Date()) {
@@ -1938,7 +2232,7 @@ let hasAnswered = false;
 let isReviewRound = false;
 let advanceTimeout = null;
 let currentView = "path";
-let currentPathLayout = "cards";
+let currentPathLayout = "game";
 
 const content = document.querySelector("#app-content");
 const modal = document.querySelector("#lesson-modal");
@@ -1946,46 +2240,46 @@ const stage = document.querySelector("#lesson-stage");
 
 const pathSections = [
   {
+    id: "wood",
+    chapter: "פרק 1 · עולם העץ",
+    title: "LIV + GB — כבד וכיס מרה",
+    description: "נקודות הכבד וכיס המרה, לצד פתולוגיות הכבד.",
+    courseIds: ["liver-points", "liver-patterns"],
+  },
+  {
     id: "earth",
-    chapter: "פרק 1 · עולם האדמה",
+    chapter: "פרק 2 · עולם האדמה",
     title: "SP + ST — טחול וקיבה",
     description: "נקודות SP ו-ST, תרגול משולב ופתולוגיות הטחול.",
     courseIds: ["points", "st-points", "st-sp-mix", "spleen-patterns"],
   },
   {
     id: "metal",
-    chapter: "פרק 2 · עולם המתכת",
+    chapter: "פרק 3 · עולם המתכת",
     title: "LU + LI — ריאות ומעי גס",
     description: "נקודות LU ו-LI, תרגול משולב ופתולוגיות הריאות.",
     courseIds: ["lu-li-mix", "lung-patterns"],
   },
   {
     id: "fire",
-    chapter: "פרק 3 · עולם האש",
+    chapter: "פרק 4 · עולם האש",
     title: "HT + PC + SI + TW",
     description: "נקודות הלב, מעטפת הלב, המעי הדק והמחמם המשולש, לצד פתולוגיות הלב.",
     courseIds: ["heart-points", "heart-patterns"],
   },
   {
     id: "water",
-    chapter: "פרק 4 · עולם המים",
+    chapter: "פרק 5 · עולם המים",
     title: "KID + UB — כליות ושלפוחית השתן",
     description: "נקודות הכליות ושלפוחית השתן, לצד תרגול דפוסים מתוך סיכום פתולוגיות הכליות.",
     courseIds: ["kidney-points", "kidney-patterns"],
-  },
-  {
-    id: "wood",
-    chapter: "פרק 5 · עולם העץ",
-    title: "LIV + GB — כבד וכיס מרה",
-    description: "נקודות הכבד וכיס המרה, לצד פתולוגיות הכבד.",
-    courseIds: ["liver-points", "liver-patterns"],
   },
   {
     id: "supplemental",
     chapter: "פרק 6 · תרגול מקשר",
     title: "סימפטום ואזור",
     description: "תרגול קשרים מסורתיים מתוך טבלת הסימפטומים שסיפקת.",
-    courseIds: ["patterns"],
+    courseIds: ["patterns", "notebook-point-lists"],
   },
 ];
 
@@ -2050,12 +2344,7 @@ function renderCourseCard(course) {
 }
 
 function renderPathViewSwitcher() {
-  const views = [
-    { id: "cards", label: "כרטיסים", icon: "▦" },
-    { id: "trail", label: "מפת מסע", icon: "⌁" },
-    { id: "worlds", label: "מפת עולמות", icon: "◎" },
-    { id: "game", label: "מפת המשחק", icon: "✧" },
-  ];
+  const views = [{ id: "game", label: "מפת המשחק", icon: "✧" }];
 
   return `
     <div class="path-view-switcher" role="group" aria-label="תצוגת המסלול">
@@ -2176,14 +2465,36 @@ function renderIllustratedMap() {
     })
     .join("");
 
-  const legendMarkup = stops
-    .map((stop) => {
-      const course = courses.find((item) => item.id === stop.courseId);
+  const courseCardsMarkup = pathSections
+    .flatMap((section) =>
+      section.courseIds
+        .map((courseId) => courses.find((course) => course.id === courseId))
+        .filter(Boolean)
+        .map((course) => ({ section, course })),
+    )
+    .map(({ section, course }) => {
+      const progress = getCompletedCount(course.id) > 0 ? 100 : 0;
+      const done = progress === 100;
       return `
-        <button class="map-game-legend-item" type="button" data-start-lesson="${course.id}">
-          <span>${stop.stone}</span>
-          <strong>${course.title}</strong>
-        </button>
+        <article class="map-course-card ${done ? "is-complete" : ""}">
+          <div class="map-course-card-heading">
+            <p class="map-course-chapter">${section.chapter}</p>
+            <h4>${course.title}</h4>
+            <p>${course.subtitle}</p>
+          </div>
+          <div class="map-course-card-meta">
+            <span><span aria-hidden="true">◷</span>${course.duration}</span>
+            <span><span aria-hidden="true">☷</span>${course.count}</span>
+          </div>
+          <div class="map-course-card-progress">
+            <div class="progress-track" aria-label="התקדמות ${progress}%"><span style="width:${progress}%"></span></div>
+            <small>${done ? "הושלם" : "לא הושלם"}</small>
+          </div>
+          <div class="map-course-card-action">
+            <span>${done ? "כל הכבוד, אפשר לתרגל שוב" : "יחידת לימוד קצרה"}</span>
+            <button type="button" data-start-lesson="${course.id}">${done ? "לתרגול חוזר" : "לתרגול"}</button>
+          </div>
+        </article>
       `;
     })
     .join("");
@@ -2192,7 +2503,6 @@ function renderIllustratedMap() {
     <section class="path-section map-game-section" aria-labelledby="map-game-title">
       <div class="path-section-heading">
         <div>
-          <p class="path-chapter">מפה מאוירת · מסע דרך עשר אבנים</p>
           <h3 id="map-game-title">בחרו אבן כדי לפתוח שיעור</h3>
           <p class="path-section-description">השלמת שיעור תסומן על האבן. אבנים אחרות נשארות פתוחות להמשך המסע.</p>
         </div>
@@ -2201,8 +2511,8 @@ function renderIllustratedMap() {
         <img src="./map%20game%202.jpg" alt="מפת משחק מאוירת עם שביל מתפתל בין הרים, מקדשים וגנים." />
         ${stopMarkup}
       </div>
-      <div class="map-game-legend" aria-label="השיעורים שמחוברים לאבנים במפה">
-        ${legendMarkup}
+      <div class="map-course-card-list">
+        ${courseCardsMarkup}
       </div>
     </section>
   `;
@@ -2213,45 +2523,19 @@ function renderPath() {
   const goal = (Math.min(done, courses.length) / courses.length) * 100;
   content.innerHTML = `
     <section class="welcome-row">
-      <div>
+      <div class="journey-line">
         <p class="eyebrow"><span aria-hidden="true">✦</span> המסע הראשון שלך</p>
-        <h1>שלום, לומד.ת 🌿</h1>
-        <p class="welcome-copy">
-          נכיר מושגים ברפואה הסינית המסורתית, נתרגל נקודות נבחרות ונלמד קשרים מתוך דוגמאות הלימוד שלך.
-        </p>
+        <span class="journey-progress">
+          <span>התקדמות במסע</span>
+          <strong>${Math.min(done, courses.length)} מתוך ${courses.length} יחידות</strong>
+        </span>
       </div>
-      <div class="daily-goal">
-        <span>התקדמות במסע</span>
-        <strong>${Math.min(done, courses.length)} מתוך ${courses.length} יחידות</strong>
-        <div class="goal-track" aria-label="התקדמות במסע"><span style="width:${goal}%"></span></div>
-      </div>
-    </section>
-
-    <section class="hero-card" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="hero-kicker">היחידה הראשונה · היכרות</p>
-        <h2 id="hero-title">לומדים דרך חיבורים קטנים</h2>
-        <p>מיקום, תפקוד וזיכרון — בכל סבב קצר מתקדמים בעוד צעד במסע.</p>
-        <button class="primary-button" type="button" data-view="library">לפתוח את מחברת הלימוד <span aria-hidden="true">←</span></button>
-      </div>
-      <div class="hero-art" aria-hidden="true"><div class="yin-yang">☯</div></div>
+      <div class="goal-track journey-track" aria-label="התקדמות במסע"><span style="width:${goal}%"></span></div>
     </section>
 
     <section aria-labelledby="courses-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="courses-title">המסלול שלך</h2>
-          <p>בחרו תצוגה, עברו בין העולמות והתחילו לתרגל בקצב שלכם.</p>
-        </div>
-        <button class="section-link" type="button" data-view="progress">צפייה בהתקדמות ←</button>
-      </div>
-      ${renderPathViewSwitcher()}
       <div class="path-sections path-layout-${currentPathLayout}">
-        ${
-          currentPathLayout === "game"
-            ? renderIllustratedMap()
-            : pathSections.map((section) => renderPathSection(section, currentPathLayout)).join("")
-        }
+        ${renderIllustratedMap()}
       </div>
     </section>
 
@@ -2375,6 +2659,23 @@ function renderLibrary() {
           <tr><td><span class="point-badge">KID-6</span></td><td>בשקע כ-1 צון מתחת לשיא המלאולוס המדיאלי, בין גידי הטיביאליס פוסטריור והפלקסור דיגיטורום לונגוס.</td><td>מזינה את הכליות.</td></tr>
           <tr><td><span class="point-badge">KID-7</span></td><td>2 צון מעל KID-3, בגבול הקדמי של גיד אכילס.</td><td>מחזקת את היאנג של הכליות.</td></tr>
           <tr><td><span class="point-badge">KID-27</span></td><td>2 צון לטרלית לקו האמצע, בגבול התחתון של הקלוויקולה.</td><td>מורידה את הצ'י ומעגנת את הנשימה.</td></tr>
+          <tr><td><span class="point-badge">UB-11</span></td><td>T1–T2.</td><td>נקודת השפעה על העצמות.</td></tr>
+          <tr><td><span class="point-badge">UB-12</span></td><td>T2–T3.</td><td>רוח טרכיאה.</td></tr>
+          <tr><td><span class="point-badge">UB-13</span></td><td>T3–T4.</td><td>נקודת השפעה על הריאות.</td></tr>
+          <tr><td><span class="point-badge">UB-14</span></td><td>T4–T5.</td><td>נקודת השפעה על מעטפת הלב.</td></tr>
+          <tr><td><span class="point-badge">UB-15</span></td><td>T5–T6.</td><td>נקודת השפעה על הלב.</td></tr>
+          <tr><td><span class="point-badge">UB-17</span></td><td>T7–T8.</td><td>נקודת השפעה על דם וסרעפת.</td></tr>
+          <tr><td><span class="point-badge">UB-18</span></td><td>T9–T10.</td><td>נקודת השפעה על הכבד.</td></tr>
+          <tr><td><span class="point-badge">UB-19</span></td><td>T10–T11.</td><td>נקודת השפעה על כיס המרה.</td></tr>
+          <tr><td><span class="point-badge">UB-20</span></td><td>T11–T12.</td><td>נקודת השפעה על הטחול.</td></tr>
+          <tr><td><span class="point-badge">UB-21</span></td><td>T12–L1.</td><td>נקודת השפעה על הקיבה.</td></tr>
+          <tr><td><span class="point-badge">UB-22</span></td><td>L1–L2.</td><td>נקודת השפעה על המחמם המשולש.</td></tr>
+          <tr><td><span class="point-badge">UB-23</span></td><td>L2–L3.</td><td>נקודת השפעה על הכליות.</td></tr>
+          <tr><td><span class="point-badge">UB-24</span></td><td>L3–L4.</td><td>נקודת Shu במשבצת ים הצ'י.</td></tr>
+          <tr><td><span class="point-badge">UB-25</span></td><td>L4–L5.</td><td>נקודת השפעה על המעי הגס.</td></tr>
+          <tr><td><span class="point-badge">UB-26</span></td><td>L5–S1.</td><td>גב תחתון.</td></tr>
+          <tr><td><span class="point-badge">UB-27</span></td><td>S1–S2.</td><td>נקודת השפעה על המעי הדק. בגובה הפורמן ה1.</td></tr>
+          <tr><td><span class="point-badge">UB-28</span></td><td>S2–S3.</td><td>נקודת השפעה על שלפוחית השתן. בגובה הפורמן ה2.</td></tr>
           <tr><td><span class="point-badge">UB-36</span></td><td>בנקודת האמצע של קפל הישבן (gluteal fold).</td><td>משויכת לטחורים ולכאבי גב תחתון.</td></tr>
           <tr><td><span class="point-badge">UB-40</span></td><td>במרכז קפל הברך (popliteal fossa).</td><td>מסלקת חום מהדם ומהמרידיאן; מחזקת רצועות וברכיים, ועיקרית לגב התחתון.</td></tr>
           <tr><td><span class="point-badge">UB-57</span></td><td>8 צון דיסטלית ל-UB-40, במפגש שני ראשי שריר הגסטרוקנמיוס.</td><td>משויכת לטחורים, לכאבי גב תחתון ולכאבי רגליים.</td></tr>
@@ -2463,13 +2764,64 @@ function renderProgress() {
   `;
 }
 
+function renderSecondJourney() {
+  const done = secondJourneyCourses.filter((course) => getCompletedCount(course.id) > 0).length;
+  const cards = secondJourneyCourses
+    .map((course) => {
+      const completed = getCompletedCount(course.id) > 0;
+      const progress = completed ? 100 : 0;
+      return `
+        <article class="map-course-card second-journey-card ${completed ? "is-complete" : ""}">
+          <div class="map-course-card-heading">
+            <p class="map-course-chapter">מסע שני · אבחנת לשון</p>
+            <h4>${course.title}</h4>
+            <p>${course.subtitle}</p>
+          </div>
+          <div class="map-course-card-meta">
+            <span><span aria-hidden="true">◷</span>${course.duration}</span>
+            <span><span aria-hidden="true">☷</span>${course.count}</span>
+          </div>
+          <div class="map-course-card-progress">
+            <div class="progress-track" aria-label="התקדמות ${progress}%"><span style="width:${progress}%"></span></div>
+            <small>${completed ? "הושלם" : "לא הושלם"}</small>
+          </div>
+          <div class="map-course-card-action">
+            <span>${completed ? "כל הכבוד, אפשר לתרגל שוב" : "יחידת לימוד קצרה"}</span>
+            <button type="button" data-start-lesson="${course.id}">${completed ? "לתרגול חוזר" : "לתרגול"}</button>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  content.innerHTML = `
+    <section class="welcome-row">
+      <div class="journey-line">
+        <p class="eyebrow"><span aria-hidden="true">Ⅱ</span> מסע שני</p>
+        <span class="journey-progress">
+          <span>התקדמות במסע</span>
+          <strong>${done} מתוך ${secondJourneyCourses.length} יחידות</strong>
+        </span>
+      </div>
+    </section>
+    <section class="second-journey" aria-labelledby="second-journey-title">
+      <div class="second-journey-heading">
+        <h1 id="second-journey-title" class="page-title">אבחנת לשון</h1>
+        <p class="page-lead">תרגול צביעה, חיפוי והבחנות בין חום, קור וסטגנציה.</p>
+      </div>
+      <div class="map-course-card-list second-journey-list">${cards}</div>
+    </section>
+  `;
+}
+
 function renderView(view = currentView) {
   currentView = view;
   document.querySelectorAll(".nav-link").forEach((link) => {
     link.classList.toggle("is-active", link.dataset.view === view);
   });
 
-  if (view === "library") renderLibrary();
+  if (view === "journey-two") renderSecondJourney();
+  else if (view === "library") renderLibrary();
   else if (view === "progress") renderProgress();
   else renderPath();
   updateStats();
